@@ -137,6 +137,23 @@ This makes the platform relevant to:
 > **Filling a via and securing reliability are different events.**  
 > CoolVia converts isolated adhesion islands into a continuous glass–metal load-transfer interface using a metal-oxide anchor and a PEI/PEIE amine bridge.
 
+## Intellectual property and transaction options
+
+The materials, interface architectures, process sequences, formulations, control windows, and implementation concepts described in this repository are protected, as applicable, by granted patents, pending patent applications, and proprietary know-how of Cools Inc.
+
+Cools is open to structured discussions with qualified strategic partners. Depending on the application, field, territory, and transaction scope, potential structures may include:
+
+- exclusive or non-exclusive patent licensing;
+- field-of-use or territory-limited rights;
+- formulation, process, and architecture transfer with technical support;
+- joint development, customer qualification, and commercialization;
+- strategic investment or transfer of the relevant technology business; and
+- where commercially appropriate, assignment or transfer of the relevant patents, patent applications, and associated rights themselves.
+
+**Negotiations are not limited to a licence. Where the transaction purpose and conditions are appropriate, the relevant patent portfolio itself may be included in the transaction.**
+
+Any transaction is subject to technical and legal due diligence and a definitive written agreement.
+
 ---
 
 **Cools Co., Ltd.**  
@@ -148,8 +165,10 @@ Technology: CoolVia™ / CoolSeed™ / CoolSputter™
 **Dr. Jinhyun Cho — Founder & CEO, Cools Inc.**  
 Email: [jhcho@cools.co.kr](mailto:jhcho@cools.co.kr)
 
+For technical review, licensing, patent-inclusive transactions, technology transfer, investment, customer evaluation, or joint development, please contact Cools Inc.
+
 ## Notice
 
-Publication of this repository does not grant any licence, implied right, or permission to practise the disclosed technology. All patent rights, pending application rights, technical materials, figures, and associated commercial rights are reserved by Cools Inc.
+Publication of this repository does not grant any licence, implied right, or permission to practise the disclosed technology. All patent rights, pending application rights, technical materials, figures, formulations, process know-how, and associated commercial rights are reserved by Cools Inc.
 
 © 2026 Cools Inc. All rights reserved.
