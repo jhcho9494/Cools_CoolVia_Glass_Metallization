@@ -1,158 +1,199 @@
-# CoolVia™ — PEI/PEIE Continuous Metallization Interface for Glass Substrates
+# CoolVia™ — Continuous Sidewall Seed and Radial High-Speed Filling Platform for TGV
 
-> **A through-glass via can be completely filled with copper and still fail.**  
-> CoolVia addresses the real bottleneck: discontinuity at the glass–metal interface.
+> **Filling a via with copper and securing reliability are different events.**  
+> **CoolVia first creates a continuous glass–metal interface, then turns the entire via wall into a cathode and changes the direction of copper growth itself.**
 
 [한국어](README_KR.md) | [中文](README_ZH.md)
 
-## 1. What CoolVia is
+## 1. Core definition
 
-CoolVia is a wet-process interface platform for through-glass vias (TGVs) and glass-core substrates. It uses **polyethyleneimine (PEI)** and **ethoxylated polyethyleneimine (PEIE)** to create an amine-rich bridge between glass, metal-oxide anchor regions, catalytic nuclei, and the final copper layer.
+CoolVia is a two-stage integrated platform for through-glass vias (TGVs).
 
-It is not a via-drilling method and not merely a copper-plating recipe. It is a **continuous-interface technology** that can be inserted ahead of sputter seed, electroless copper, or bottom-up electroplating.
+1. **Continuous metallization interface**  
+   Polyethyleneimine (PEI) and ethoxylated polyethyleneimine (PEIE) eliminate discontinuities among glass, metal-oxide anchor regions, catalytic nuclei, and electroless copper.
+2. **Sidewall-powered radial filling**  
+   A continuous seed spanning the top surface, sidewall, and bottom surface is powered from the substrate surface, placing the entire via wall at cathodic potential and growing copper radially toward the center axis.
 
-## 2. The industry problem
+This is neither a simple adhesion primer nor an additive optimization for conventional bottom-up plating. It removes the physical assumption that forced the industry to use bottom-up filling: **electrical discontinuity of the seed in the middle of a high-aspect-ratio via.**
 
-Conventional TGV metallization often produces locally separated regions:
+## 2. Why the industry adopted bottom-up filling
 
-- glass / metal-oxide anchor / catalyst / electroless Cu / electroplated Cu
-- bare glass / mechanically contacting Cu
+Because glass is insulating, electroplating requires a continuous conductive seed on the via wall. Physical vapor deposition (PVD), reduced metal-oxide seeds, and conventional Sn–Pd electroless activation tend to lose continuity in the middle of high-aspect-ratio vias.
 
-Cross-sections or X-ray computed tomography may show a fully filled via, while hidden unbonded channels remain along the via wall. Under thermal cycling or reflow, every discontinuity becomes a free edge where local delamination can initiate.
+When the sidewall seed is open-circuited, current applied from the substrate surface reaches only the regions near the via openings. Plating then closes the upper and lower entrances first and traps a sealed cavity in the center. This is not primarily an additive problem; it is an **electrical-disconnection problem**.
 
-**The critical variable is not average adhesion strength. It is the maximum connected unbonded length along the via wall.**
+The industry therefore placed a Cu foil or conductive carrier on the lower surface and grew copper axially from one bottom feeding plane.
 
-## 3. CoolVia interface architecture
+> **Bottom-up filling was not selected because it is intrinsically optimal. It was the remaining path under the assumption that the full sidewall could not be electrically powered.**
+
+## 3. The two technology layers
 
 ```mermaid
 flowchart LR
     G[OH-rich glass via wall] --> P[PEI / PEIE amine-rich interface]
     P --> A[Metal-oxide anchor regions]
     P --> N[Uniform catalyst / metal-ion capture]
-    A --> C[Continuous electroless Cu]
-    N --> C
-    C --> E[Electroplated Cu fill]
+    A --> S[Continuous electroless Cu seed]
+    N --> S
+    S --> C[Full-length sidewall cathode]
+    C --> R[Radial Cu growth toward center axis]
 ```
 
-### Metal-oxide anchor
+### 3.1 Continuous interface layer
 
-A nanoscale ZnO, TiO₂, SnO₂, or Al₂O₃ anchor layer provides an inorganic load-transfer path close to the coefficient of thermal expansion of glass.
+- Metal-oxide anchors provide an inorganic load-transfer path with a coefficient of thermal expansion close to that of glass.
+- Primary, secondary, and tertiary amines in PEI form multipoint adsorption on glass and oxide surfaces and coordinate Pd or Cu ions.
+- Ethoxylated chains in PEIE improve aqueous wetting and coating uniformity inside high-aspect-ratio vias.
+- Continuous electroless Cu connects isolated anchor islands into one metallic body and blocks wet chemistry from attacking exposed anchor edges.
 
-### PEI amine bridge
+### 3.2 Radial filling layer
 
-Primary, secondary, and tertiary amines form multipoint adsorption on silanol-rich glass and oxide surfaces. Exposed nitrogen lone pairs coordinate Pd or Cu ions and increase nucleation-site density.
+Once the seed is continuous from top surface to sidewall to bottom surface, surface feeding makes the full sidewall behave as an approximately equipotential cathode. Instead of growing copper through the full substrate thickness from one bottom plane, the process only needs to grow copper by the via radius from the entire circumference.
 
-### PEIE wetting and coating uniformity
+## 4. Structural conversion of the growth distance
 
-Ethoxylated chains improve aqueous wetting and suppress coating-thickness variation inside fine and high-aspect-ratio TGVs.
+Geometric comparison for a 1.0 mm-thick glass substrate with a 60 μm-diameter via:
 
-### Continuous copper film
+| Item | Conventional bottom-up | CoolVia radial filling | Basis |
+|---|---:|---:|---|
+| Growth direction | One axial direction | Radially from full circumference | Geometry |
+| Required growth distance | 1,000 μm | 30 μm | Geometry |
+| Growth-distance ratio | 33.3 | 1 | Geometry |
+| Initial growth area | 2,827 μm² | 188,500 μm² | Geometry |
+| Fill volume | 2.83 × 10⁶ μm³ | 2.83 × 10⁶ μm³ | Same volume |
+| Lower feeding electrode | Required | Not required for pure radial mode | Architecture |
 
-The electroless Cu layer connects separated oxide anchor islands into one metallic body and blocks wet chemistry from attacking exposed anchor edges.
+**The 33.3× difference is a geometric result, not measured process data.** Actual cycle time depends on current density, additives, flow conditions, and suppression of preferential growth near the openings.
 
-## 4. Three insertion routes
+## 5. Product configurations
 
-| Route | Process position | Main purpose |
+### CoolVia-R — Pure radial complete filling
+
+A continuous sidewall seed is powered from the substrate surface and copper grows simultaneously along the full via length.
+
+- No lower feeding electrode
+- Growth distance changes from substrate thickness to via radius
+- Simplified process and maximum productivity potential
+- Intended for general interposers, antenna-in-package, and radio-frequency substrates
+
+### CoolVia-RB — Radial prefill plus bottom-up finishing
+
+Radial plating fills most of the via volume first. The remaining center channel is then converted into a blind microchannel and closed by selective axial growth from the bottom.
+
+For a 60 μm-diameter, 1.0 mm-thick via with a residual channel diameter of 3–5 μm, the copper volume assigned to the bottom-up finishing step is approximately **1/400 to 1/140** of full-cross-section bottom-up filling.
+
+- Preserves the productivity advantage of radial prefill
+- Removes center seam and fine voids
+- Intended for power modules, automotive use, and high-current-density interposers
+
+### Compatibility routes for existing lines
+
+| Route | Insertion point | Function |
 |---|---|---|
-| **CoolVia S** | PEI/PEIE primer before Ti/TiN sputter | Lowers the continuous-film threshold and improves initial adhesion in middle and lower via regions |
-| **CoolVia W** | Wet anchor + amine bridge + electroless Cu | Removes directional PVD coverage dependence and creates a conformal seed interface |
-| **CoolVia F** | Continuous seed combined with a lower Cu feeding foil | Enables controlled bottom-up electroplating while preserving wall adhesion |
+| **CoolVia S** | Before Ti/TiN sputter | Improves initial nucleation and lowers the continuous-film threshold |
+| **CoolVia W** | Wet anchor + PEI/PEIE + electroless Cu | Creates a continuous sidewall seed independent of directional PVD coverage |
+| **CoolVia F** | Continuous seed + lower Cu feeding plane | Compatibility route for existing bottom-up lines |
+| **CoolVia R/RB** | After continuous sidewall seed formation | Pure radial filling or radial–bottom-up hybrid filling |
 
-The routes are complementary. A representative architecture uses **CoolVia W for the continuous seed interface and CoolVia F for bottom-up filling**.
+## 6. Conditions required for radial filling
 
-## 5. Why PEI/PEIE changes reliability
+Radial filling requires more than the mere presence of a seed layer.
 
-```mermaid
-flowchart TB
-    D[Discontinuous interface] --> F[Many internal free edges]
-    F --> S[Local stress concentration]
-    S --> L[Sequential delamination]
+1. **Electrical continuity from top to bottom:** zero open circuits through the middle of the via.
+2. **Controlled potential drop:** target potential difference between the opening and the center below 5% of the Cu deposition overpotential.
+3. **Suppression of opening growth:** target opening-to-center growth-rate ratio of 1.2 or less.
+4. **Spatial additive control:** competition among polyethylene glycol (PEG)–chloride suppressor complexes and 3-mercapto-1-propanesulfonate (MPS) or bis(3-sulfopropyl) disulfide (SPS) accelerators.
+5. **Seam management:** CoolVia-R for general applications and CoolVia-RB where center-seam elimination is required.
 
-    C[CoolVia continuous interface] --> R[Free edges reduced to via rims]
-    R --> U[Distributed shear transfer]
-    U --> H[Higher thermal-cycle and reflow robustness]
-```
+## 7. Why interface reliability must be solved at the same time
 
-The PEI/PEIE layer is not intended to become a thick polymer adhesive. It remains an ultrathin molecular interface that:
+A via may appear completely filled in a cross-section or X-ray computed-tomography image while connected unbonded channels remain along the glass wall. Under thermal cycling or reflow, these discontinuities act as free edges for delamination initiation.
 
-1. bridges oxide-uncovered glass regions,
-2. makes catalyst capture spatially uniform,
-3. accelerates coalescence of electroless Cu nuclei,
-4. eliminates connected weak channels,
-5. preserves low glass-wall roughness for high-frequency signal integrity.
+**The key variable is not average adhesion strength. It is the maximum connected unbonded length along the via wall.**
 
-## 6. Representative process window
-
-| Step | Representative starting condition |
-|---|---|
-| Glass preparation | HF treatment followed by sufficient deionized-water rinse; retain an OH-rich surface |
-| Metal-oxide anchor | 5–20 nm target thickness; control morphology to keep wall roughness **Ra ≤ 30 nm** |
-| PEI/PEIE bridge | Total active concentration approximately **0.02–0.10 wt%** |
-| Representative PEI:PEIE ratio | **70:30** starting composition |
-| Bridge treatment | Static immersion 3–5 min or through-flow treatment 1–2 min |
-| Drying/fixation | 120–150 °C for 5–15 min |
-| Electroless Cu | Low-alkaline bath, approximately pH 9.5–11; continuous film 0.3–0.8 μm |
-| Electroplating | Initial low-current stage followed by controlled bulk fill |
-
-The optimum window depends on glass chemistry, via diameter, aspect ratio, oxide selection, catalyst chemistry, and electroless bath.
-
-## 7. Engineering targets
-
-| Metric | Conventional discontinuous interface | CoolVia target |
+| Metric | Conventional discontinuous interface | CoolVia target / model prediction |
 |---|---:|---:|
 | Maximum connected unbonded length | 200–400 μm | 2–10 μm |
-| Thermal cycling, −55 to +125 °C, 1,000 cycles | Resistance drift and intermittent opens possible | ΔR within ±3%, zero intermittent opens target |
-| 90° peel strength at low roughness | 0.2–0.4 kgf/cm | 0.7–1.1 kgf/cm target |
+| −55 to +125 °C, 1,000 cycles | Resistance drift and intermittent opens possible | ΔR within ±3%, zero intermittent opens target |
+| 90° peel at low roughness | 0.2–0.4 kgf/cm | 0.7–1.1 kgf/cm target |
 | MSL3 / 260 °C ×3 reflow | Connected delamination path possible | Zero delamination target |
-| Via resistance coefficient of variation | 8–20% | 3–5% target |
-| Wall roughness | Frequently raised to obtain mechanical anchoring | Ra ≤ 30 nm target |
+| Via-resistance coefficient of variation | 8–20% | 3–5% target |
+| Via-wall roughness | Often increased for mechanical anchoring | Ra ≤ 30 nm target |
 
-These values are engineering targets and model-based predictions to be verified through customer-specific design of experiments and qualification testing.
+These reliability values are engineering targets and physics-model predictions to be verified by customer-specific design of experiments and qualification testing.
 
-## 8. Process-gate concept
+## 8. Representative process flow
 
-| Gate | Inspection point | Acceptance direction |
-|---|---|---|
-| G0 | After oxide-anchor formation | Coverage uniformity and Ra ≤ 30 nm |
-| G1 | After PEI/PEIE treatment | Increased and uniform N 1s signal; molecular-scale layer |
-| G2 | After electroless Cu | Continuous film, low sheet resistance, no pinholes |
-| G3 | After via filling | Maximum connected unbonded length ≤ 10 μm; no seam or void |
-| G4 | Qualification | Thermal cycling, peel, and reflow criteria satisfied |
+```mermaid
+flowchart LR
+    A[Clean and hydroxylate] --> B[Self-limited PEI / PEIE adsorption]
+    B --> C[Catalyst or metal-oxide anchor]
+    C --> D[Continuous electroless Cu seed]
+    D --> E[Top-to-bottom continuity test]
+    E --> F[Radial sidewall electroplating]
+    F --> G{Reliability class}
+    G -->|General| H[CoolVia-R complete fill]
+    G -->|High reliability| I[Convert residual channel to blind geometry]
+    I --> J[CoolVia-RB selective bottom growth]
+    H --> K[CMP planarization]
+    J --> K
+```
 
-## 9. Strategic value for glass-core substrates
+Representative starting conditions:
 
-Glass is selected for dimensional stability and low high-frequency loss. Increasing surface roughness to gain adhesion sacrifices this advantage. CoolVia targets strong interfacial continuity **without converting the glass wall into a rough mechanical-locking surface**.
+| Process | Representative starting condition |
+|---|---|
+| PEI/PEIE treatment | 0.02–0.10 wt% total active content; initial PEI:PEIE ratio 70:30 |
+| Adsorbed layer | 1–3 nm target |
+| Electroless Cu seed | Approximately 0.2–0.8 μm, controlled for continuity and sheet resistance |
+| Via-wall roughness | Ra ≤ 30 nm target |
+| Radial plating | Acid copper bath with three-component additive system; direct, pulse, or pulse-reverse current |
+| Complete-fill time | Design target of 60 minutes or less |
+| Surface overburden | Design target of 5 μm or less |
 
-This makes the platform relevant to:
+## 9. Verification priorities
 
-- glass-core substrates,
-- through-glass interposers,
-- high-bandwidth-memory packaging,
-- chiplet and co-packaged-optics substrates,
-- microelectromechanical-system glass feedthroughs,
-- high-aspect-ratio wet metallization lines.
+| Priority | Verification item | Primary criterion |
+|---:|---|---|
+| 1 | Four-terminal top-to-bottom continuity | Zero opens across 300 vias |
+| 2 | FIB-SEM seed cross-section | Opening-to-center thickness ratio target ≥ 0.8 |
+| 3 | Radial growth uniformity | Opening-to-center growth-rate ratio target ≤ 1.2 |
+| 4 | Complete-fill time | Target ≤ 60 minutes with matched bottom-up control |
+| 5 | X-ray CT and cross-section | Voids below detection limit; controlled center seam |
+| 6 | Interface reliability | Thermal cycling, peel, reflow, and high-temperature humidity |
 
-## 10. Core proposition
+Publicly stated values are identified as geometric calculations, ranges from public literature, design targets, or process-model predictions. Measured values will replace targets after prototype validation.
 
-> **Filling a via and securing reliability are different events.**  
-> CoolVia converts isolated adhesion islands into a continuous glass–metal load-transfer interface using a metal-oxide anchor and a PEI/PEIE amine bridge.
+## 10. Strategic meaning
+
+CoolVia is not a technology for making conventional bottom-up filling slightly faster.
+
+> **It secures reliability through a continuous interface and converts the full via wall into an electrode, changing the rate-limiting copper-growth distance from substrate thickness to via radius.**
+
+Applications include:
+
+- glass-core substrates
+- through-glass interposers
+- high-bandwidth-memory packaging
+- chiplet and co-packaged-optics substrates
+- antenna-in-package and radio-frequency substrates
+- high-reliability power and automotive interposers
+- microelectromechanical-system glass feedthroughs
 
 ## Intellectual property and transaction options
 
-The materials, interface architectures, process sequences, formulations, control windows, and implementation concepts described in this repository are protected, as applicable, by granted patents, pending patent applications, and proprietary know-how of Cools Inc.
+The continuous metallization interface, sidewall powering, pure radial filling, and radial–bottom-up hybrid filling architectures are protected by pending patent applications and proprietary process know-how of Cools Inc.
 
-Cools is open to structured discussions with qualified strategic partners. Depending on the application, field, territory, and transaction scope, potential structures may include:
+Cools is open to structured discussions with qualified strategic partners, including:
 
-- exclusive or non-exclusive patent licensing;
-- field-of-use or territory-limited rights;
-- formulation, process, and architecture transfer with technical support;
-- joint development, customer qualification, and commercialization;
-- strategic investment or transfer of the relevant technology business; and
-- where commercially appropriate, assignment or transfer of the relevant patents, patent applications, and associated rights themselves.
+- exclusive or non-exclusive patent licensing
+- field-of-use or territory-limited rights
+- transfer of formulations, processes, equipment interfaces, and architecture
+- joint development, prototyping, customer qualification, and commercialization
+- strategic investment in or transfer of the relevant technology business
+- assignment of relevant patents and patent applications where commercially appropriate
 
-**Negotiations are not limited to a licence. Where the transaction purpose and conditions are appropriate, the relevant patent portfolio itself may be included in the transaction.**
-
-Any transaction is subject to technical and legal due diligence and a definitive written agreement.
+**Negotiations are not limited to a licence. The relevant patent portfolio itself may be included in an appropriate transaction.**
 
 ---
 
@@ -165,10 +206,10 @@ Technology: CoolVia™ / CoolSeed™ / CoolSputter™
 **Dr. Jinhyun Cho — Founder & CEO, Cools Inc.**  
 Email: [jhcho@cools.co.kr](mailto:jhcho@cools.co.kr)
 
-For technical review, licensing, patent-inclusive transactions, technology transfer, investment, customer evaluation, or joint development, please contact Cools Inc.
+For technical review, patent licensing, patent-inclusive transactions, technology transfer, investment, customer evaluation, or joint development, please contact Cools Inc.
 
 ## Notice
 
-Publication of this repository does not grant any licence, implied right, or permission to practise the disclosed technology. All patent rights, pending application rights, technical materials, figures, formulations, process know-how, and associated commercial rights are reserved by Cools Inc.
+Publication of this repository grants no express or implied licence. All related patent rights, pending application rights, technical materials, formulations, process know-how, and commercial rights are reserved by Cools Inc.
 
 © 2026 Cools Inc. All rights reserved.
